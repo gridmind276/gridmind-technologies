@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G-CORE Professional - Focus & Self-Destruct Memory</title>
+    <style>
+        :root {
+            --bg: #121212;
+            --surface: #1e1e1e;
+            --primary: #3b82f6;
+            --text: #e5e7eb;
+            --border: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #header {
+            padding: 15px 25px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        select {
+            background: #2a2a2a;
+            color: white;
+            border: 1px solid var(--border);
+            padding: 5px;
+            border-radius: 8px;
+        }
+
+        #chat-window {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: radial-gradient(circle at center, #1a1a1a 0%, #121212 100%);
+        }
+
+        .bubble {
+            padding: 14px 20px;
+            border-radius: 18px;
+            max-width: 85%;
+            line-height: 1.6;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .ai {
+            background: var(--surface);
+            align-self: flex-start;
+            border-left: 4px solid var(--primary);
+        }
+
+        .user {
+            background: var(--primary);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .input-area {
+            padding: 25px;
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 15px;
+        }
+
+        input {
+            flex: 1;
+            background: #2a2a2a;
+            border: 1px solid var(--border);
+            padding: 14px;
+            border-radius: 12px;
+            color: white;
+            outline: none;
+        }
+
+        .send-btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header">
+        <div style="display: flex; align-items: center; gap: 10px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+            <span style="font-weight: bold; letter-spacing: 1px;">Nova</span>
+        </div>
+        <select id="voice-select"></select>
+    </div>
+
+    <div id="chat-window">
+        <div class="bubble ai">Hallo ich bin Nova. Dein Assistent! Ich unterstütze dich bei Aufgaben, Berechnungen und Infos.</div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="user-in" placeholder="Schreib etwas oder rechne (z.B. 25 * 4)..." autocomplete="off">
+        <button class="send-btn" id="send-btn">➔</button>
+    </div>
+
+    <script>
+        const chatWin = document.getElementById('chat-window');
+        const inputField = document.getElementById('user-in');
+        const voiceSelect = document.getElementById('voice-select');
+        const synth = window.speechSynthesis;
+
+        let todoList = JSON.parse(localStorage.getItem('gcore_todo')) || [];
+        let memory = JSON.parse(localStorage.getItem('gcore_memory')) || {};
+
+        function saveData() {
+            localStorage.setItem('gcore_todo', JSON.stringify(todoList));
+            localStorage.setItem('gcore_memory', JSON.stringify(memory));
+        }
+
+        function populateVoices() {
+            const voices = synth.getVoices();
+            voiceSelect.innerHTML = '';
+            const deVoices = voices.filter(v => v.lang.includes('de')).sort((a, b) => a.name === "Google Deutsch" ? -1 : 1);
+            deVoices.forEach(v => {
+                const opt = document.createElement('option');
+                opt.value = v.name; opt.textContent = v.name;
+                if (v.name === "Google Deutsch") opt.selected = true;
+                voiceSelect.appendChild(opt);
+            });
+        }
+
+        window.onload = () => {
+            populateVoices();
+            if (synth.onvoiceschanged !== undefined) synth.onvoiceschanged = populateVoices;
+            inputField.focus();
+        };
+
+        function playBeep() {
+            const context = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = context.createOscillator();
+            const gainNode = context.createGain();
+            oscillator.type = 'sine';
+            oscillator.frequency.setValueAtTime(880, context.currentTime);
+            gainNode.gain.setValueAtTime(0.5, context.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, context.currentTime + 1);
+            oscillator.connect(gainNode);
+            gainNode.connect(context.destination);
+            oscillator.start();
+            oscillator.stop(context.currentTime + 1);
+        }
+
+        function speak(text) {
+            synth.cancel();
+            const u = new SpeechSynthesisUtterance(text);
+            u.voice = synth.getVoices().find(v => v.name === voiceSelect.value);
+            u.lang = 'de-DE';
+            synth.speak(u);
+        }
+
+        function addMsg(txt, type) {
+            const div = document.createElement('div');
+            div.className = `bubble ${type}`;
+            div.innerText = txt;
+            chatWin.appendChild(div);
+            chatWin.scrollTop = chatWin.scrollHeight;
+        }
+
+        async function handle() {
+            const input = inputField.value;
+            if (!input) return;
+            addMsg(input, "user");
+            inputField.value = "";
+            const clean = input.toLowerCase().trim();
+            let response = "";
+
+            if (clean === "hallo" || clean === "hi") {
+                response = "Hallo! Ich bin bereit.";
+            }
+            else if (clean === "tschüss" || clean === "bis bald" || clean === "bye") {
+                response = "Bis bald! Wen du möchtest kannst du auch: Timer stellen, Wissen fragen";
+            }
+            else if (clean.startsWith("merk dir")) {
+                const parts = clean.replace("merk dir", "").trim().split(" ist ");
+                if (parts.length === 2) {
+                    const key = parts[0].trim();
+                    const val = parts[1].trim();
+                    memory[key] = val;
+                    saveData();
+                    response = `In Ordnung. Ich habe mir "${key}" gemerkt. Sobald du danach fragst, lösche ich es wieder.`;
+                } else {
+                    response = "Bitte nutze: 'Merk dir [Ding] ist [Wert]'.";
+                }
+            }
+            else if (clean.includes("was ist mein") || clean.includes("was war noch mal") || clean.includes("weißt du noch")) {
+                const key = clean.replace(/was ist mein|was war noch mal|weißt du noch|was ist meine|\?/g, "").trim();
+                if (memory[key]) {
+                    response = `Dein ${key} ist ${memory[key]}. Ich habe diese Info jetzt gelöscht.`;
+                    delete memory[key];
+                    saveData();
+                } else {
+                    response = `Daran kann ich mich nicht erinnern.`;
+                }
+            }
+            else if (clean.includes("timer") || clean.includes("minute")) {
+                const mins = parseInt(clean.replace(/[^0-9]/g, '')) || 1;
+                response = `Timer für ${mins} Minute(n) läuft.`;
+                setTimeout(() => {
+                    playBeep();
+                    addMsg("Zeit abgelaufen!", "ai");
+                    speak("Die Zeit ist um.");
+                }, mins * 60000);
+            }
+            else if (/[0-9]/.test(clean) && /[\+\-\*\/\(\)]/.test(clean)) {
+                try {
+                    const calcPart = clean.replace(/[a-z|äöü|?|!]/g, "").trim();
+                    const result = eval(calcPart);
+                    response = `Das Ergebnis von ${calcPart} ist ${result}.`;
+                } catch {
+                    response = "Das konnte ich leider nicht berechnen.";
+                }
+            }
+            else if (clean.includes("liste löschen") || clean.includes("liste leeren")) {
+                todoList = [];
+                saveData();
+                response = "Ich habe deine gesamte Liste gelöscht.";
+            }
+            else if (clean.includes("auf meine liste") || clean.startsWith("setz")) {
+                const item = clean.replace(/setz|auf meine liste|bitte/g, "").trim();
+                if (item !== "") {
+                    todoList.push(item);
+                    saveData();
+                    response = `"${item}" ist notiert.`;
+                } else {
+                    response = "Was soll ich auf die Liste setzen?";
+                }
+            }
+            else if (clean.includes("meine liste") || clean.includes("was steht an")) {
+                response = todoList.length > 0 ? "Auf deiner Liste steht: " + todoList.join(", ") : "Die Liste ist aktuell leer.";
+            }
+            else if (clean.includes("wetter")) {
+                let stadt = clean.replace(/wetter|in|bitte|wie ist das|aktuell/g, "").trim().replace(/[?|!|\.|, ]+$/, "");
+                if (stadt.length > 0) {
+                    try {
+                        const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(stadt)}&count=1&language=de&format=json`);
+                        const geoData = await geoRes.json();
+                        if (geoData.results) {
+                            const loc = geoData.results[0];
+                            const wRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current_weather=true&timezone=auto`);
+                            const wData = await wRes.json();
+                            const temp = Math.round(wData.current_weather.temperature);
+                            const code = wData.current_weather.weathercode;
+                            let zustand = "unbekannt";
+                            if (code === 0) zustand = "sonnig und klar";
+                            else if (code >= 1 && code <= 3) zustand = "leicht bewölkt";
+                            else if (code >= 45 && code <= 48) zustand = "nebelig";
+                            else if (code >= 51 && code <= 67) zustand = "regnerisch";
+                            else if (code >= 71 && code <= 77) zustand = "verschneit";
+                            else if (code >= 80 && code <= 82) zustand = "regnerisch mit Schauern";
+                            else if (code >= 95) zustand = "gewittrig";
+                            response = `In ${loc.name} sind es aktuell ${temp}°C. Es ist ${zustand}.`;
+                        } else { response = `Stadt "${stadt}" nicht gefunden.`; }
+                    } catch { response = "Wetter-Fehler."; }
+                } else { response = "Welche Stadt?"; }
+            }
+            else if (clean.includes("wer ist") || clean.includes("was ist")) {
+                let topic = clean.replace(/wer ist|was ist|bitte|erzähl mir von|der|die|das/g, "").trim().replace(/[?|!|\.|, ]+$/, "");
+                if (topic.length > 0) {
+                    try {
+                        const searchRes = await fetch(`https://de.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&format=json&origin=*`);
+                        const searchData = await searchRes.json();
+                        if (searchData.query.search.length > 0) {
+                            const correctTitle = searchData.query.search[0].title;
+                            const res = await fetch(`https://de.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(correctTitle.replace(/ /g, "_"))}`);
+                            const data = await res.json();
+                            response = data.extract || `Ich habe zu "${topic}" nichts gefunden.`;
+                        } else {
+                            response = `Keine Einträge zu "${topic}" gefunden.`;
+                        }
+                    } catch { response = "Wikipedia-Verbindung fehlgeschlagen."; }
+                } else { response = "Was soll ich suchen?"; }
+            }
+            else if (clean.includes("geschichte")) {
+                const geschichten = [
+                    "Es war einmal ein kleiner Roboter namens Nova, der in einem riesigen Rechenzentrum lebte. Während alle anderen Roboter nur Zahlen sortierten, träumte Nova davon, die Welt zu sehen. Eines Tages schlich er sich in ein Datenpaket, das an eine Raumstation gesendet wurde. Dort angekommen, sah er zum ersten Mal die Erde von oben – einen leuchtenden blauen Ball im dunklen Universum. Er begriff, dass Wissen wie Sterne ist: unendlich und wunderschön.",
+                    "In einem fernen Land, wo die Bäume aus Glas waren und der Wind wie eine Flöte klang, lebte ein Drache, der kein Feuer speien konnte. Stattdessen spuckte er Seifenblasen. Die anderen Drachen lachten ihn aus, bis eines Tages ein riesiger Waldbrand ausbrach. Nur der kleine Drache konnte mit seinen riesigen, nassen Seifenblasen die Flammen löschen und wurde so zum Helden des gläsernen Waldes.",
+                    "Vor langer Zeit lebte eine weise Frau am Rande eines Dorfes. Sie besaß einen Garten, in dem die Zeit langsamer floss. Wenn man dort einen Apfel aß, konnte man sich an Dinge erinnern, die erst in der Zukunft passieren würden. Ein junger Mann kam zu ihr und wollte wissen, ob er reich werden würde. Sie sagte nur: Reich ist nicht, wer viel hat, sondern wer wenig braucht. Er blieb ein Jahr im Garten und lernte, die Stille zu lieben.",
+                    "Gestern war das Wetter noch schön gewesen, sonnig und mild. Viel zu mild für diesen Wintertag. Über Nacht aber hatte der Wind gedreht und dem ersten Sturm in diesem Winter Platz gemacht. Und der arbeitete mit Macht. Im Nu hatte er das Land verändert. Der sanfte Winter war wild, grau und sehr stürmisch geworden. Und so sollte er auch bleiben. Dieser Wechsel war zu rasch erfolgt. Die Bewohner des Paulusstiftes litten sehr unter dieser Veränderung. Sie ging aufs Gemüt und legte sich auf die Seele. Wärme nämlich kam von woanders her. Die alte Regula tanzte noch ein Weilchen mit dem Sturm. Es war, als unterhielten sich die beiden."
+                ];
+                const zufall = Math.floor(Math.random() * geschichten.length);
+                response = geschichten[zufall];
+            }
+            else {
+                response = `Dazu weiß ich intern nichts. Ich öffne Google für "${input}".`;
+                window.open(`https://www.google.com/search?q=${encodeURIComponent(input)}`, '_blank');
+            }
+
+            addMsg(response, "ai");
+            speak(response);
+        }
+
+        document.getElementById('send-btn').onclick = handle;
+        inputField.onkeypress = (e) => { if (e.key === "Enter") handle(); };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber-Shield | Gridmind Technologies</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <style>
+        body {
+            background: #0a0e14;
+            color: white;
+            font-family: sans-serif;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #00d4ff;
+            font-size: 2.5rem;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #8b949e;
+        }
+
+        .back-link {
+            color: #00d4ff;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .shield-hero-image {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        nav a {
+            color: #2ea043;
+            /* Ein schönes GitHub-Grün */
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #3fb950;
+            /* Etwas helleres Grün beim Drüberfahren */
+            text-shadow: 0 0 8px rgba(63, 185, 80, 0.4);
+            /* Sanftes grünes Leuchten */
+        }
+
+        .shield-hero-image img {
+            /* Exakte Maße wie in industrie.html */
+            width: 330px;
+            height: 190px;
+            object-fit: cover;
+
+            border-radius: 8px;
+            border: 1px solid #30363d;
+            box-shadow: 0 0 15px rgba(88, 166, 255, 0.2);
+            /* Blauer Schimmer passend zu Shield */
+            transition: 0.3s;
+        }
+
+        .shield-hero-image img:hover {
+            border-color: #58a6ff;
+            transform: scale(1.05);
+        }
+
+        @media (prefers-color-scheme: light) {
+            body {
+                background-color: #f5f2f2;
+            }
+
+            ul {
+                color: rgb(88, 88, 88);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark fixed-top">
+        <div class="container-fluid d-flex align-items-center justify-content-between">
+
+            <div class="d-flex align-items-center">
+                <h1 class="navbar-brand mb-0">GRIDMIND TECHNOLOGIES</h1>
+
+                <div class="nav-link-group">
+                    <a href="index.html" class="nav-link">Home</a>
+
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Link
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="https://en.wikipedia.org/wiki/Goetheplatz_station"> Unser
+                                    Standort</a></li>
+                            <li><a class="dropdown-item" href="bewerben.html">Jetzt bewerben</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="https://www.ey.com">Infos zu unserer Sicherheit</a></li>
+                            <li><a class="dropdown-item" href="kontakt2.html">Jetzt kontaktieren</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasNavbar"
+                aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Gridmind Technologies</h5>
+                    <!-- btn-close-white macht das X weiß -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="bewerben.html">Bewerben</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="kontakt2.html">Jetzt kontaktieren</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Weitere Links
+                            </a>
+                            <!-- dropdown-menu-dark macht das Menü hier schwarz -->
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="https://www.ey.com"">Sicherheitsinfos über uns</a></li>
+                                <li><a class=" dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form class="d-flex mt-3" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                        <button class="btn btn-outline-success" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <h1>Cyber-Shield Sicherheit</h1>
+    <p>
+        In einer vernetzten Welt ist die Sicherheit der Energieversorgung unser höchstes Gut.
+        Unser <strong>Cyber-Shield</strong> ist ein mehrstufiges Sicherheitssystem, das speziell
+        für die Anforderungen kritischer Infrastrukturen entwickelt wurde.
+    </p>
+    <ul>
+        <li><strong>End-to-End Verschlüsselung:</strong> Alle Datenströme zwischen den Netzknoten sind militärisch
+            verschlüsselt.</li>
+        <li><strong>KI-Gefahrenabwehr:</strong> Unsere Algorithmen erkennen Angriffsversuche, bevor sie Schaden
+            anrichten können.</li>
+        <li><strong>Ausfallsicherheit:</strong> Selbst bei einem gezielten Angriff bleibt die Grundversorgung durch
+            intelligente Isolierung der betroffenen Segmente gesichert.</li>
+    </ul>
+    <p>Mit Gridmind Cyber-Shield ist Ihr Netz nicht nur smart, sondern auch sicher.</p>
+    <div class="shield-hero-image">
+        <img src="shield.png" alt="Cyber Security Shield">
+
+    </div>
+    <a href="https://www.ey.com" class="back-link">Weitere Infos zur unserer Sicherheit</a>
+
+
+    <footer>
+        <a style="color: #666; text-decoration: none;"
+            href="https://www.google.com/maps/dir//Goethepl.+6,+60311+Frankfurt+am+Main/@50.9616747,6.9629373,14z/data=!3m1!4b1!4m9!4m8!1m0!1m5!1m1!1s0x47bd0eae9448ce73:0xa120b414a435015f!2m2!1d8.6769877!2d50.1130312!3e3?entry=ttu&g_ep=EgoyMDI2MDQyNi4wIKXMDSoASAFQAw%3D%3D">
+            © 2026 Gridmind Technologies
+        </a>
+        | <a href="kontakt2.html" style="text-decoration: none; color: inherit;">| Kontakt aufnehmen</a>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.querySelector('input[type="search"]');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function (e) {
+                    const term = e.target.value.toLowerCase().trim();
+
+                    // Wählt alles aus, was Text enthalten könnte
+                    const allElements = document.querySelectorAll('.fundament, .offer-container, .image-item, p, h1, h2, h3, li');
+
+                    allElements.forEach(item => {
+                        const text = item.textContent.toLowerCase();
+
+                        if (term === "") {
+                            item.style.display = "";
+                            item.classList.remove('search-focus');
+                        } else if (text.includes(term)) {
+                            item.style.display = "";
+                            item.classList.add('search-focus');
+                        } else {
+                            item.style.display = "none";
+                            item.classList.remove('search-focus');
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gridmind | Industrie & Angebote</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: -apple-system, sans-serif;
+            margin: 0;
+            text-align: center;
+            padding-top: 100px;
+            /* Abstand zur fixierten Navigation oben */
+            padding-bottom: 80px !important;
+        }
+
+        .content {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 0 20px;
+            text-align: left;
+        }
+
+        /* Container für die Zeile */
+        .image-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 30px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Die einzelnen Boxen */
+        .image-item {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+        }
+
+        /* Die Bilder selbst */
+        .image-item img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+            display: block;
+        }
+
+        .image-item p {
+            font-size: 0.75rem;
+            color: #8b949e;
+            margin-top: 5px;
+        }
+
+        h1 {
+            color: #f2e05a;
+            border-bottom: 2px solid #30363d;
+            padding-bottom: 10px;
+        }
+
+        /* AUFKLAPP-KARTEN */
+        .offer-container {
+            margin-bottom: 15px;
+        }
+
+        .offer-header {
+            background: #1c2128;
+            border: 1px solid #30363d;
+            border-left: 5px solid #a371f7;
+            padding: 20px;
+            cursor: pointer;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .offer-header:hover {
+            background: #21262d;
+            border-color: #f2e05a;
+        }
+
+        .offer-content {
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-top: none;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            border-radius: 0 0 8px 8px;
+        }
+
+        .inner-text {
+            padding: 20px;
+            color: #8b949e;
+            line-height: 1.6;
+        }
+
+        footer {
+            margin-top: 100px;
+            padding: 20px;
+            color: #484f58;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+
+        @media (prefers-color-scheme: light) {
+            body {
+                background-color: #f5f2f2;
+            }
+
+            h1 {
+                color: rgb(22, 176, 19);
+            }
+
+            .text {
+                color: #1c2128;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark fixed-top">
+        <div class="container-fluid d-flex align-items-center justify-content-between">
+
+            <div class="d-flex align-items-center">
+                <h1 class="navbar-brand mb-0">GRIDMIND TECHNOLOGIES</h1>
+
+                <div class="nav-link-group">
+                    <a href="index.html" class="nav-link">Home</a>
+
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Link
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="https://en.wikipedia.org/wiki/Goetheplatz_station"> Unser
+                                    Standort</a></li>
+                            <li><a class="dropdown-item" href="bewerben.html">Jetzt bewerben</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="https://www.ey.com">Infos zu unserer Sicherheit</a></li>
+                            <li><a class="dropdown-item" href="kontakt2.html">Jetzt kontaktieren</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasNavbar"
+                aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Gridmind Technologies</h5>
+                    <!-- btn-close-white macht das X weiß -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="bewerben.html">Bewerben</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="kontakt2.html">Jetzt kontaktieren</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Weitere Links
+                            </a>
+                            <!-- dropdown-menu-dark macht das Menü hier schwarz -->
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="https://www.ey.com">Sicherheitsinfos über uns</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form class="d-flex mt-3" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                        <button class="btn btn-outline-success" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content">
+        <h1>Industrie-Lösungen & Angebote</h1>
+        <p class="text" style="margin-bottom: 40px;">Wählen Sie eine Option, um die Details unserer Industrie-Angebote
+            zu sehen:</p>
+
+        <div class="offer-container">
+            <div class="offer-header" onclick="toggleOffer('enterprise')">
+                <span>🏢 Enterprise Tarif</span>
+                <span id="icon-enterprise">+</span>
+            </div>
+            <div id="enterprise" class="offer-content">
+                <div class="inner-text">
+                    ✅ 24/7 Lastüberwachung durch Nova-KI.<br>
+                    ✅ Dynamische Preisgestaltung basierend auf Wind- & Solarprognosen.<br>
+                    ✅ Priorisierter Support bei Netzschwankungen.<br>
+                    ✅ Inklusive jährlicher CO2-Bilanzierung.
+                </div>
+            </div>
+        </div>
+
+        <div class="offer-container">
+            <div class="offer-header" onclick="toggleOffer('factory')">
+                <span>⚙️ Smart Factory Logik</span>
+                <span id="icon-factory">+</span>
+            </div>
+            <div id="factory" class="offer-content">
+                <div class="inner-text">
+                    ✅ Vollautomatische Steuerung von Produktionsmaschinen.<br>
+                    ✅ Integration unserer Synapse-KI zur Lastverschiebung.<br>
+                    ✅ Reduzierung der Energiekosten um bis zu 18% pro Jahr.<br>
+                    ✅ Echtzeit-Schnittstelle zu Ihrem internen Managementsystem.
+                </div>
+            </div>
+        </div>
+
+        <div class="image-row">
+            <div class="image-item">
+                <img src="kuchen1.png" alt="Industrie 1">
+                <p>Fertigung</p>
+            </div>
+            <div class="image-item">
+                <img src="industrie1.png" alt="Industrie 2">
+                <p>Robotik</p>
+            </div>
+            <div class="image-item">
+                <img src="industrie2.png" alt="Industrie 3">
+                <p>Energie</p>
+            </div>
+        </div>
+
+        <footer>
+            <a style="color: #666; text-decoration: none;"
+                href="https://www.google.com/maps/dir//Goethepl.+6,+60311+Frankfurt+am+Main/@50.9616747,6.9629373,14z/data=!3m1!4b1!4m9!4m8!1m0!1m5!1m1!1s0x47bd0eae9448ce73:0xa120b414a435015f!2m2!1d8.6769877!2d50.1130312!3e3?entry=ttu&g_ep=EgoyMDI2MDQyNi4wIKXMDSoASAFQAw%3D%3D">
+                © 2026 Gridmind Technologies
+            </a>
+            | <a href="kontakt2.html" style="text-decoration: none; color: inherit;">| Kontakt aufnehmen</a>
+        </footer>
+    </div>
+
+    <script>
+        function toggleOffer(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.innerText = "+";
+            } else {
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.innerText = "-";
+            }
+        }
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.querySelector('input[type="search"]');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function (e) {
+                    const term = e.target.value.toLowerCase().trim();
+
+                    // Wählt alles aus, was Text enthalten könnte
+                    const allElements = document.querySelectorAll('.fundament, .offer-container, .image-item, p, h1, h2, h3, li');
+
+                    allElements.forEach(item => {
+                        const text = item.textContent.toLowerCase();
+
+                        if (term === "") {
+                            item.style.display = "";
+                            item.classList.remove('search-focus');
+                        } else if (text.includes(term)) {
+                            item.style.display = "";
+                            item.classList.add('search-focus');
+                        } else {
+                            item.style.display = "none";
+                            item.classList.remove('search-focus');
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

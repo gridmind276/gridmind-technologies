@@ -1,0 +1,247 @@
+    body {
+        padding: 70px;
+        padding-bottom: 100px;
+    }
+
+    /* In deiner style.css */
+    .nav-link-group {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: center;
+        gap: 15px;
+        margin-left: 20px;
+    }
+
+    .nav-link-group {
+        display: flex;
+        position: absolute;
+        right: 190px;
+        gap: 15px;
+        color: white !important;
+    }
+
+    .nav-link-group a {
+        text-decoration: none;
+    }
+
+    .nav-link-group a:hover {
+        color: rgb(255, 234, 0);
+    }
+
+    .navbar-toggler {
+        position: absolute;
+        left: 22px;
+    }
+
+    .navbar-brand {
+        padding-left: 100px;
+        color: green !important;
+        font-weight: bold;
+    }
+
+    .Main {
+        display: flex;
+        justify-content: center;
+    }
+
+    /* Sorgt dafür, dass das Dropdown genau unter dem Link aufgeht */
+    .dropdown {
+        position: relative;
+    }
+
+    /* Das X zum Schließen weiß färben (Bootstrap Klasse unterstützen) */
+    .btn-close-white {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
+    /* Dropdown-Menü im Dunkelmodus */
+    .dropdown-menu-dark {
+        background-color: #161b22 !important;
+        border: 1px solid #30363d !important;
+    }
+
+    .dropdown-item {
+        color: #c9d1d9 !important;
+    }
+
+    .dropdown-item:hover {
+        background-color: #21262d !important;
+        color: #f2e05a !important;
+    }
+
+    /* Der "Einkreisen"-Effekt */
+    .search-focus {
+        position: relative;
+        /* Ein leuchtender, abgerundeter Rahmen */
+        outline: 3px solid #f2e05a;
+        outline-offset: 8px;
+        border-radius: 12px;
+        /* Macht den Kreis "runder" */
+
+        /* Die Animation: Der Kreis erscheint pulsierend */
+        animation: drawCircle 0.6s ease-out forwards;
+
+        /* Sorgt dafür, dass das Element leicht hervorgehoben wird */
+        box-shadow: 0 0 20px rgba(242, 224, 90, 0.2);
+        z-index: 10;
+    }
+
+    @keyframes drawCircle {
+        0% {
+            outline-color: transparent;
+            outline-offset: 20px;
+            transform: scale(0.98);
+        }
+
+        100% {
+            outline-color: #f2e05a;
+            outline-offset: 8px;
+            transform: scale(1);
+        }
+    }
+
+    /* Weicher Übergang für alle suchbaren Elemente */
+    .fundament,
+    .offer-container,
+    .image-item,
+    p,
+    h1,
+    h2,
+    h3,
+    li {
+        transition: all 0.3s ease-in-out;
+    }
+
+
+    footer {
+        display: flex;
+        justify-content: center;
+        padding: 40px;
+        border-top: 1px solid #d0d0d0 !important;
+        color: #666;
+        font-size: 0.8rem;
+    }
+
+    /* Die Hauptpunkte (Vom Coder zum...) */
+    .evolution-list li strong {
+        color: #00d4ff;
+        /* Ein schönes IT-Blau */
+    }
+
+    /* Der erklärende Text dahinter */
+    .evolution-list li {
+        color: #c9d1d9;
+        /* Ein sanftes Hellgrau für die Lesbarkeit */
+    }
+
+    .info-box-modern {
+        color: #ffffff;
+        /* Weißer Text für alles in der Box */
+    }
+
+    .info-box-modern h3 {
+        color: #f2e05a;
+        /* Nur die Überschrift in der Box soll Gold sein */
+    }
+
+    /* Moderne Überschrift */
+    .ueberschrift-modern {
+        color: #f2e05a;
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+        border-bottom: none !important;
+        /* Entfernt die Standard-Linie */
+    }
+
+    .intro-text {
+        font-size: 1.2rem;
+        color: #8b949e;
+        margin-bottom: 40px;
+    }
+
+    /* Die Evolution-Box */
+    .info-box-modern {
+        background: #1c2128;
+        border: 1px solid #30363d;
+        padding: 30px;
+        border-radius: 20px;
+        text-align: left;
+        margin-bottom: 40px;
+    }
+
+    .evolution-list {
+        list-style: none;
+        padding: 0;
+        margin-top: 20px;
+    }
+
+    .evolution-list li {
+        margin-bottom: 15px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+    /* Icons in der Liste */
+    .step-icon {
+        font-size: 1.5rem;
+        margin-right: 15px;
+    }
+
+    /* Hardware Badges (Kleine Labels über den Bildern) */
+    .hardware-badge {
+        display: inline-block;
+        background: #f2e05a;
+        color: #0d1117;
+        padding: 2px 10px;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+    }
+
+    /* Das Hardware-Sektion Styling */
+    .hardware-section {
+        text-align: left;
+    }
+
+    .hardware-section h3 {
+        color: #f2e05a;
+    }
+
+    /* Zentrierung für die Info-Karte */
+    .info-card-container {
+        display: flex;
+        justify-content: center;
+        margin: 50px auto;
+        padding: 0 20px;
+    }
+
+    /* Styling für die HTML/CSS/JS Karte */
+    .custom-info-card {
+        background-color: #1c2128 !important;
+        /* Dunkler Hintergrund */
+        border: 1px solid #30363d !important;
+        border-radius: 15px !important;
+        overflow: hidden;
+        color: #c9d1d9 !important;
+    }
+
+    .custom-info-card .card-body {
+        background-color: #1c2128 !important;
+        /* Sicherstellen, dass es dunkel bleibt */
+        text-align: left;
+    }
+
+    .custom-info-card .card-title {
+        color: #f2e05a !important;
+        /* Deine Goldfarbe */
+        font-weight: bold;
+    }
+
+    .custom-info-card .card-text {
+        color: #8b949e !important;
+    }

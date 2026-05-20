@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Analytics | Gridmind</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <style>
+        /* GRUNDSTYLING */
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: -apple-system, Arial, sans-serif;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* ZURÜCK LINK */
+        .back-link-container {
+            max-width: 800px;
+            margin: 20px auto 0 auto;
+            text-align: left;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            color: #f2e05a;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        /* CONTENT BEREICH */
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* BILD */
+        .analytics-img {
+            width: 100%;
+            max-width: 700px;
+            border-radius: 15px;
+            border: 1px solid #30363d;
+            margin: 20px 0;
+        }
+
+        /* DAS DIAGRAMM (DIE BALKEN) */
+        .chart-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 250px;
+            background: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px auto;
+        }
+
+        .bar {
+            width: 45px;
+            background: #f2e05a;
+            border-radius: 6px 6px 0 0;
+            box-shadow: 0 0 15px rgba(242, 224, 90, 0.2);
+            transition: height 1s ease;
+        }
+
+        /* MARKT VORHERSAGE BLOCK */
+        .info-box {
+            text-align: left;
+            background: #1c2128;
+            border: 1px solid #30363d;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .data-highlight {
+            color: #f2e05a;
+            font-family: monospace;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        /* FUNDAMENT (AKKORDEON) */
+        .fundament-btn {
+            background: #1c2128;
+            color: #f2e05a;
+            cursor: pointer;
+            padding: 18px;
+            width: 100%;
+            border: 1px solid #30363d;
+            border-top: 3px solid #f2e05a;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: 40px;
+        }
+
+        .panel {
+            padding: 0 18px;
+            background-color: #161b22;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            border: 1px solid #30363d;
+            border-top: none;
+            text-align: left;
+        }
+
+        @media (prefers-color-scheme: light) {
+            body {
+                background-color: #f5f2f2;
+            }
+
+            .ueberschrift1 {
+                color: rgb(244, 170, 34);
+            }
+
+            .back-link {
+                color: rgb(154, 14, 14);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark fixed-top">
+        <div class="container-fluid d-flex align-items-center justify-content-between">
+
+            <div class="d-flex align-items-center">
+                <h1 class="navbar-brand mb-0">GRIDMIND TECHNOLOGIES</h1>
+
+                <div class="nav-link-group">
+                    <a href="index.html" class="nav-link">Home</a>
+
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Link
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="https://en.wikipedia.org/wiki/Goetheplatz_station"> Unser
+                                    Standort</a></li>
+                            <li><a class="dropdown-item" href="bewerben.html">Jetzt bewerben</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="https://www.ey.com">Infos zu unserer Sicherheit</a></li>
+                            <li><a class="dropdown-item" href="kontakt2.html">Jetzt kontaktieren</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasNavbar"
+                aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Gridmind Technologies</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="bewerben.html">Bewerben</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="kontakt2.html">Jetzt kontaktieren</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Dropdown
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="https://www.ey.com">Sicherheitsinfos über uns</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form class="d-flex mt-3" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                        <button class="btn btn-outline-success" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="back-link-container">
+        <a href="index.html" class="back-link">← Zurück zur Startseite</a>
+    </div>
+
+    <div class="content">
+        <h1 class="ueberschrift1">Grid Analytics</h1>
+
+        <img src="analytics.png" alt="Daten Analyse Visualisierung" class="analytics-img">
+
+        <div class="chart-container">
+            <div class="bar" style="height: 45%;"></div>
+            <div class="bar" style="height: 70%;"></div>
+            <div class="bar" style="height: 95%;"></div>
+            <div class="bar" style="height: 30%;"></div>
+            <div class="bar" style="height: 60%;"></div>
+        </div>
+
+        <div class="info-box">
+            <h3 style="margin-top: 0; color: #f2e05a;">Markt-Vorhersage</h3>
+            <p>Aktuelle Effizienzsteigerung: <span class="data-highlight">+18.4%</span></p>
+            <p>Eingespartes CO2 heute: <span class="data-highlight">1.240 Tonnen</span></p>
+        </div>
+
+        <button class="fundament-btn" onclick="toggleFundament()">[+] Unser Daten-Fundament einsehen</button>
+        <div class="panel" id="fundamentPanel">
+            <p style="padding: 15px; color: #8b949e; line-height: 1.6;">
+                Hier liegen die Wurzeln unserer Analyse. Unser Fundament speist sich aus über 500 globalen Datenquellen.
+                Wir kombinieren historische Wetterdaten mit Echtzeit-Verbrauchswerten der Industrie, um die
+                präzisesten Prognosen am Energiemarkt zu liefern.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <a style="color: #666; text-decoration: none;"
+            href="https://www.google.com/maps/dir//Goethepl.+6,+60311+Frankfurt+am+Main/@50.9616747,6.9629373,14z/data=!3m1!4b1!4m9!4m8!1m0!1m5!1m1!1s0x47bd0eae9448ce73:0xa120b414a435015f!2m2!1d8.6769877!2d50.1130312!3e3?entry=ttu&g_ep=EgoyMDI2MDQyNi4wIKXMDSoASAFQAw%3D%3D">
+            © 2026 Gridmind Technologies
+        </a>
+        | <a href="kontakt2.html" style="text-decoration: none; color: inherit;">| Kontakt aufnehmen</a>
+    </footer>
+
+    <script>
+        function toggleFundament() {
+            var panel = document.getElementById("fundamentPanel");
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+            }
+        }
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.querySelector('input[type="search"]');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function (e) {
+                    const term = e.target.value.toLowerCase().trim();
+
+                    // Wählt alles aus, was Text enthalten könnte
+                    const allElements = document.querySelectorAll('.fundament, .offer-container, .image-item, p, h1, h2, h3, li');
+
+                    allElements.forEach(item => {
+                        const text = item.textContent.toLowerCase();
+
+                        if (term === "") {
+                            item.style.display = "";
+                            item.classList.remove('search-focus');
+                        } else if (text.includes(term)) {
+                            item.style.display = "";
+                            item.classList.add('search-focus');
+                        } else {
+                            item.style.display = "none";
+                            item.classList.remove('search-focus');
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gridmind | Kontakt</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .contact-container {
+            background: #161b22;
+            border: 1px solid #30363d;
+            padding: 40px;
+            /* Mehr Innenabstand für die Länge */
+            border-radius: 12px;
+            width: 100%;
+            max-width: 550px;
+            /* Etwas breiter für einen edlen Look */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        h2 {
+            color: #58a6ff;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 25px;
+            /* Größerer Abstand zwischen den Blöcken */
+            text-align: left;
+        }
+
+        .field-label {
+            color: #8b949e;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .fixed-email,
+        .styled-input,
+        .styled-textarea {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            padding: 15px;
+            /* Mehr Padding für ein massiveres Gefühl */
+            border-radius: 8px;
+            color: #d8e2e7;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .fixed-email {
+            color: #f2e05a;
+            font-family: monospace;
+        }
+
+        .styled-textarea {
+            height: 250px;
+            /* Deutlich länger für mehr Text */
+            resize: vertical;
+            /* Erlaubt nur vertikales Ziehen */
+        }
+
+        .styled-input:focus,
+        .styled-textarea:focus {
+            border-color: #58a6ff;
+            box-shadow: 0 0 8px rgba(88, 166, 255, 0.2);
+        }
+
+        /* Button Bereich */
+        .action-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            /* Abstand zwischen Senden und Abbrechen */
+            margin-top: 10px;
+        }
+
+        .send-btn {
+            width: 100%;
+            background-color: #238636;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .send-btn:hover {
+            background-color: #2ea043;
+            transform: translateY(-2px);
+        }
+
+        .cancel-link {
+            color: #f85149;
+            /* Rötlich für "Abbrechen" */
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        #waitingLoader {
+            display: none;
+            /* Standardmäßig ausblenden */
+            flex-direction: column;
+            /* Alles untereinander */
+            align-items: center;
+            /* Horizontal zentrieren */
+            justify-content: center;
+            /* Vertikal zentrieren */
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        #waitingLoader .spinner-border {
+            margin-bottom: 10px;
+            /* Die gewünschten 10px Abstand zur h3 */
+            color: #58a6ff;
+            /* Gridmind Blau */
+        }
+
+        #waitingLoader h3 {
+            margin-top: 0;
+        }
+
+        #waitingLoader p {
+            color: #8b949e;
+        }
+
+        .cancel-link:hover {
+            color: #ff7b72;
+            text-decoration: underline;
+        }
+
+        /* Erfolg-Box */
+        #success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        .body {
+            display: block;
+        }
+
+        @media (prefers-color-scheme: light) {
+            body {
+                background-color: #f5f2f2;
+            }
+
+            .contact-container {
+                background-color: #2ea043;
+            }
+
+            .field-label {
+                color: #f85149;
+            }
+
+
+            .fixed-email,
+            .styled-input,
+            .styled-textarea {
+                color: #607388;
+            }
+
+            .styled-input,
+            .styled-textarea {
+                background-color: white;
+            }
+
+            .send-btn {
+                background-color: #58a6ff;
+            }
+
+            .send-btn:hover {
+                background-color: #f7372d;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-dark bg-dark fixed-top">
+        <div class="container-fluid d-flex align-items-center justify-content-between">
+
+            <div class="d-flex align-items-center">
+                <h1 class="navbar-brand mb-0">GRIDMIND TECHNOLOGIES</h1>
+
+                <div class="nav-link-group">
+                    <a href="index.html" class="nav-link">Home</a>
+
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Link
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="https://en.wikipedia.org/wiki/Goetheplatz_station"> Unser
+                                    Standort</a></li>
+                            <li><a class="dropdown-item" href="bewerben.html">Jetzt bewerben</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="https://www.ey.com">Infos zu unserer Sicherheit</a></li>
+                            <li><a class="dropdown-item" href="kontakt2.html">Kontakt</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasNavbar"
+                aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Gridmind Technologies</h5>
+                    <!-- btn-close-white macht das X weiß -->
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="bewerben.html">Bewerben</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="kontakt2.html">Jetzt kontaktieren</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Weitere Links
+                            </a>
+                            <!-- dropdown-menu-dark macht das Menü hier schwarz -->
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="https://www.ey.com">Sicherheitsinfos über uns</a>
+                                </li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form class="d-flex mt-3" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                        <button class="btn btn-outline-success" type="submit">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <div class="body">
+        <div class="contact-container">
+            <div id="contact-content">
+                <h2>Nachricht an den Empfänger</h2>
+
+                <div class="input-group">
+                    <label class="field-label">An:</label>
+                    <div class="fixed-email">duong@gridmind.de</div>
+                </div>
+
+                <div class="input-group">
+                    <label class="field-label">Betreff:</label>
+                    <input type="text" id="subject-input" class="styled-input" placeholder="Wer sind Sie?">
+                </div>
+
+                <div class="input-group">
+                    <label class="field-label">Ihre Nachricht:</label>
+                    <textarea id="user-message" class="styled-textarea"
+                        placeholder="Ihre ausführliche Nachricht..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label class="field-label">Geburtsdatum:</label>
+                    <input type="text" class="styled-input" placeholder="TT.MM.JJJJ">
+                </div>
+
+                <div class="input-group">
+                    <label class="field-label">Anschrift:</label>
+                    <textarea class="styled-textarea" style="height: 100px;"
+                        placeholder="Straße, Hausnummer, PLZ, Ort"></textarea>
+                </div>
+
+                <div class="action-area">
+                    <button class="send-btn" onclick="sendMail()">Nachricht senden</button>
+                    <button type="button" class="send-btn" style="background-color: #075e54;"
+                        onclick="window.location.href='chat.html'">
+                        💬 Live-Chat starten
+                    </button>
+                    <a href="index.html" class="cancel-link">Abbrechen</a>
+                </div>
+            </div>
+
+            <div id="waitingLoader">
+                <div class="spinner-border" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <h3>Einen Moment bitte...</h3>
+                <p>Ihre Nachricht wird verarbeitet...</p>
+            </div>
+
+            <div id="success-message">
+                <div style="font-size: 50px; color: #2ea043; margin-bottom: 20px;">✔</div>
+                <h3>Übermittlung erfolgreich</h3>
+                <p>Ihre Nachricht wurde an das Gridmind-System übertragen.</p>
+                <a href="index.html"
+                    style="color: #58a6ff; text-decoration: none; margin-top: 20px; display: inline-block;">Zurück zum
+                    Dashboard</a>
+            </div>
+        </div>
+
+
+        <footer>
+            <a style="color: #666; text-decoration: none;"
+                href="https://www.google.com/maps/dir//Goethepl.+6,+60311+Frankfurt+am+Main/@50.9616747,6.9629373,14z/data=!3m1!4b1!4m9!4m8!1m0!1m5!1m1!1s0x47bd0eae9448ce73:0xa120b414a435015f!2m2!1d8.6769877!2d50.1130312!3e3?entry=ttu&g_ep=EgoyMDI2MDQyNi4wIKXMDSoASAFQAw%3D%3D">
+                © 2026 Gridmind Technologies
+            </a>
+            | <a href="kontakt2.html" style="text-decoration: none; color: inherit;">| Kontakt aufnehmen</a>
+        </footer>
+    </div>
+    <script>
+        function sendMail() {
+            const subject = document.getElementById('subject-input').value;
+            const message = document.getElementById('user-message').value;
+
+            if (subject.trim() === "" || message.trim() === "") {
+                alert("Bitte füllen Sie beide Felder aus.");
+                return;
+            }
+
+            document.getElementById('contact-content').style.display = 'none';
+            document.getElementById('waitingLoader').style.display = 'block';
+
+            setTimeout(function() {
+                document.getElementById('waitingLoader').style.display = 'none';
+                document.getElementById('success-message').style.display = 'block';
+            }, 2000);
+        }
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.querySelector('input[type="search"]');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function (e) {
+                    const term = e.target.value.toLowerCase().trim();
+
+                    // Wählt alles aus, was Text enthalten könnte
+                    const allElements = document.querySelectorAll('.fundament, .offer-container, .image-item, p, h1, h2, h3, li');
+
+                    allElements.forEach(item => {
+                        const text = item.textContent.toLowerCase();
+
+                        if (term === "") {
+                            item.style.display = "";
+                            item.classList.remove('search-focus');
+                        } else if (text.includes(term)) {
+                            item.style.display = "";
+                            item.classList.add('search-focus');
+                        } else {
+                            item.style.display = "none";
+                            item.classList.remove('search-focus');
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+
+</body>
+
+</html>

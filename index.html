@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gridmind | Startseite</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <style>
+        /* STANDARD: ALLGEMEIN */
+        body {
+            background-color: #f5f2f2;
+            color: #000000;
+            font-family: -apple-system, 'Helvectica', sans-serif;
+            margin: 0;
+            text-align: center;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* DIE FUNDAMENTE - KARTEN DESIGN */
+        .fundament-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            font-family: -apple-system, Arial, sans-serif !important;
+        }
+
+        /* Wir nutzen a.fundament für höhere Priorität */
+        a.fundament {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: #f0f0f0;
+            border: 1px solid #d0d0d0;
+            border-top: 4px solid #00d4ff;
+            border-radius: 8px;
+            padding: 25px;
+            flex: 0 0 auto;
+            width: 360px;
+            height: 300px;
+            text-align: left;
+            text-decoration: none;
+            color: #000000;
+
+            /* DIE ANIMATION - Hier liegt die Kraft */
+            transform: translateY(0);
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                box-shadow 0.3s ease,
+                border-color 0.3s ease,
+                background-color 0.3s ease;
+            will-change: transform;
+        }
+
+        /* HOVER EFFEKT - Gilt für Hell und Dunkel */
+        a.fundament:hover {
+            transform: translateY(-10px) !important;
+            border-color: #f2e05a !important;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2) !important;
+            z-index: 5;
+        }
+
+        .fundament h3 {
+            color: #005a8d;
+            margin-top: 0;
+            transition: color 0.3s ease;
+        }
+
+        .fundament p {
+            font-size: 0.9rem;
+            color: #333333;
+            transition: color 0.3s ease;
+        }
+
+        .link-hint {
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        /* BUTTONS & SONSTIGES */
+        .btn-terminal-small {
+            background-color: rgb(0, 255, 170);
+            border: none;
+            box-shadow: 4px 4px 0px rgb(180, 180, 180);
+            border-radius: 8px;
+            width: 200px;
+            height: 35px;
+            color: #000;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-terminal-small:hover {
+            transform: scale(1.05);
+            box-shadow: 2px 2px 0px rgb(150, 150, 150);
+        }
+
+        .contact-details:hover {
+            cursor: pointer;
+        }
+
+        .grid-custom-card {
+            display: inline-block;
+            /* Sorgt dafür, dass die Box nur so breit wie ihr Inhalt ist */
+            width: min-content;
+            /* Der Browser nimmt die kleinstmögliche Breite (die des Bildes) */
+            margin: 0 auto;
+            /* Zentriert die Card im Hero-Bereich */
+        }
+
+        .grid-custom-card img {
+            display: block;
+            /* Verhindert kleine Abstände unter dem Bild */
+            width: auto;
+            /* Nutzt die Originalgröße des Bildes */
+            max-width: 100%;
+            /* Verhindert, dass das Bild über den Bildschirmrand hinausragt */
+        }
+
+        .contact-details {
+            border: #5e5e5e;
+        }
+
+        /* --- DUNKELMODUS AKTIVIERUNG --- */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #0d1117;
+                color: #c9d1d9;
+            }
+
+            p,
+            h2,
+            .textschwarz,
+            .textSchwarz {
+                color: #c9d1d9 !important;
+            }
+
+            a.fundament {
+                background: #161b22;
+                border-color: #30363d;
+                color: #c9d1d9;
+            }
+
+            .card-body {
+                background-color: rgb(164, 161, 161);
+            }
+
+            .card-title {
+                color: #14c504;
+            }
+
+            .card-text p {
+                color: #14c504;
+            }
+
+            a.fundament h3 {
+                color: #f2e05a;
+            }
+
+            a.fundament p {
+                color: #8b949e;
+            }
+
+            .hero-sub-image img {
+                border-color: #30363d;
+            }
+
+            .btn-terminal-small {
+                box-shadow: 4px 4px 0px rgb(30, 30, 30);
+            }
+
+            footer {
+                border-top-color: #30363d;
+            }
+        }
+
+        /* MOBILE ANPASSUNG */
+        @media screen and (max-width: 768px) {
+            .fundament {
+                max-width: 100%;
+                height: auto;
+                min-height: 160px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-dark bg-dark fixed-top">
+        <div class="container-fluid d-flex align-items-center justify-content-between">
+
+            <div class="d-flex align-items-center">
+                <h1 class="navbar-brand mb-0">GRIDMIND TECHNOLOGIES</h1>
+
+                <div class="nav-link-group">
+                    <a href="index.html" class="nav-link">Home</a>
+
+                    <div class="dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            Links
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <li><a class="dropdown-item" href="https://en.wikipedia.org/wiki/Goetheplatz_station"> Unser
+                                    Standort</a></li>
+                            <li><a class="dropdown-item" href="bewerben.html">Jetzt bewerben</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="https://www.ey.com">Infos zu unserer Sicherheit</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar"
+                aria-controls="offcanvasNavbar" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="offcanvas offcanvas-start text-bg-dark" tabindex="-1" id="offcanvasNavbar"
+                aria-labelledby="offcanvasNavbarLabel">
+                <div class="offcanvas-header">
+                    <h5 class="offcanvas-title" id="offcanvasNavbarLabel">Gridmind Technologies</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"
+                        aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="bewerben.html">Bewerben</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="https://www.ey.com">Sicherheitsinfos über uns</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                                Dropdown
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="#">Action</a></li>
+                                <li><a class="dropdown-item" href="#">Another action</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <form class="d-flex mt-3" role="search">
+                        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" />
+                        <button class="btn btn-outline-success" type="submit">Suche</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1
+            style="color: #00d4ff; text-transform: uppercase; letter-spacing: 5px; text-shadow: 0 0 15px rgba(0,212,255,0.4);">
+            Gridmind Technologies
+        </h1>
+        <h3
+            style="color: #ffe522; font-family: 'Courier New', sans-serif, monospace; background: #87888a; display: inline-block; padding: 5px 15px; border-radius: 5px;">
+            Architects of the Digital Power Grid
+        </h3>
+
+        <div class="hero-sub-image" style="margin-top: 20px;">
+            <div class="card" onclick="openImage('gridmind.png')">
+                <img src="gridmind.png" class="card-img-top" alt="...">
+                <div class="card-body">
+                    <h5 class="card-title">Gridmind Technologies</h5>
+                    <p class="card-text">Logo von Gridmind Technologies tippe auf das Logo in der Navigation um mehr
+                        über unser Unternehmen zu erfahren oder klicke auf das Bild um genauer anzusehen.</p>
+                    <a href="#" class="btn btn-primary">Genauer ansehen</a>
+                </div>
+            </div>
+        </div>
+
+        <div style="max-width: 700px; margin: 30px auto; line-height: 1.6;">
+            <p class="textschwarz">
+                In einer Welt, die niemals schläft, ist Stabilität kein Zufall – sie ist Berechnung.
+                <strong>Gridmind Technologies</strong> kombiniert neuronale Netzwerke mit Echtzeit-Datenvisualisierung.
+            </p>
+        </div>
+
+        <div class="content">
+            <!-- TITEL-SEKTION -->
+            <h1 class="ueberschrift-modern">Über Gridmind Technologies</h1>
+            <p class="intro-text">
+                Wo Karrieren codiert werden – und die Hardware von morgen entsteht.
+            </p>
+
+            <!-- KARRIERE-EVOLUTION (DAS ACADEMY-PRINZIP) -->
+            <div class="info-box-modern">
+                <h3>🚀 Deine digitale Evolution</h3>
+                <p>In einer Welt, die sich ständig verändert, ist Stillstand keine Option. Bei uns ist jeder Weg
+                    möglich:</p>
+                <ul class="evolution-list">
+                    <li>
+                        <span class="step-icon">💻</span>
+                        <strong>Vom Coder zum Softwareentwickler:</strong> Wir schärfen dein logisches Fundament.
+                    </li>
+                    <li>
+                        <span class="step-icon">🏗️</span>
+                        <strong>Vom Entwickler zum KI-Experten:</strong> Wir bauen gemeinsam die Intelligenz der
+                        Zukunft.
+                    </li>
+                    <li>
+                        <span class="step-icon">🌟</span>
+                        <strong>Grenzenlos:</strong> Egal welcher Job – bei uns kann jeder zum Softwareentwickler
+                        werden.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- HARDWARE SEKTION -->
+            <div class="hardware-section">
+                <h3>📱 Unsere Hardware</h3>
+                <p>Wir bauen nicht nur Software, wir geben ihr ein Zuhause. Unsere Geräte sind perfekt auf unsere
+                    Systeme abgestimmt:</p>
+
+                <div class="image-row">
+                    <div class="image-item">
+                        <div class="hardware-badge">GridPhone</div>
+                        <img src="gridphone_img.png" alt="GridPhone">
+                        <p>Das mobilste Interface für unsere KI.</p>
+                    </div>
+                    <div class="image-item">
+                        <div class="hardware-badge">GridMac</div>
+                        <img src="gridmac_img.png" alt="GridMac">
+                        <p>Maximale Power für komplexe Code-Architektur.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button id="loader-action-btn" class="btn-terminal-small">Jetzt bewerben -></button>
+    </div>
+
+    <img src="htmlcssjs-details.png" title="HTML, CSS und Javascript" alt="HTML CSS JS Details">
+    <img style="max-width: 730px;" src="anderebilder.jpg" title="Angular, Firebase und Bootstrap" alt="Andere Bilder">
+
+    <div class="info-card-container">
+        <div class="card custom-info-card" style="width: 22rem;">
+            <div class="card-body">
+                <h5 class="card-title">HTML - CSS - Javascript</h5>
+                <p class="card-text">
+                    Wir begleiten dich wirklich komplett bei Null; auch wenn du noch nie im Leben eine Zeile Code
+                    geschrieben hast.
+                    Programmiere Webseiten und Web-Apps von der Landingpage bis zur Business-App.
+                </p>
+                <a href="https://gridmindtech.com" class="btn btn-warning" style="width: 100%; font-weight: bold;">Mehr
+                    erfahren</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="fundament-grid">
+        <a href="analytics.html" class="fundament">
+            <h3>📊 Analytics</h3>
+            <p>Echtzeit-Datenvisualisierung und Lastprognosen für moderne Stromnetze.</p>
+            <span class="link-hint">Mehr erfahren →</span>
+        </a>
+
+        <a href="shield.html" class="fundament" style="border-top-color: #ff4d4d;">
+            <h3>🛡️ Cyber Shield</h3>
+            <p>KI-gestützte Abwehrsysteme gegen Bedrohungen der digitalen Infrastruktur.</p>
+            <span class="link-hint">Sicherheit prüfen →</span>
+        </a>
+
+        <a href="ki-systeme.html" class="fundament" style="border-top-color: #f2e05a;">
+            <h3>👧🏼 KI-Assistenten</h3>
+            <p>Erfahren Sie alles über unsere spezialisierten Systeme Nova, Axon und Orion.</p>
+            <span class="link-hint">Systeme entdecken →</span>
+        </a>
+
+        <a href="industrie.html" class="fundament" style="border-top-color: #a371f7;">
+            <h3>🏭 Industrie</h3>
+            <p>Maßgeschneiderte Energielösungen und attraktive Angebote für Großkunden.</p>
+            <span class="link-hint">Angebote einsehen →</span>
+        </a>
+
+        <a href="lohn_liste.html" class="fundament" style="border-top-color: #14c504;">
+            <h3>📋 Lohnliste</h3>
+            <p>Testen Sie unseren AI-Assistenten den wir programmiert haben. </p>
+            <span class="link-hint"> Ki-Assistent testen →</span>
+        </a>
+
+        <a href="assistent.html" class="fundament" style="border-top-color: #0893e9;">
+            <h3>🤖 AI-Assistent</h3>
+            <p>Erfahren Sie alles über unsere Mitarbeiterzahlung des Lohns (pro Monat).</p>
+            <span class="link-hint">Lohnliste einsehen →</span>
+        </a>
+    </div>
+
+    <div id="iframe1">
+        <h3> Unser Standort</h3>
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2558.5710916337043!2d8.674412776438436!3d50.1130346116013!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bd0eae9448ce73%3A0xa120b414a435015f!2sGoethepl.%206%2C%2060311%20Frankfurt%20am%20Main!5e0!3m2!1sde!2sde!4v1777451499734!5m2!1sde!2sde"
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+    </div>
+    <div>
+        <h3>Eine Musik von uns von unserer KI generiert:</h3>
+        <div
+            style="margin: 20px auto; max-width: 300px; padding: 20px; background: #f0f0f0; border-radius: 15px; border: 2px dashed #00d4ff;">
+            <p style="font-size: 0.8rem; font-weight: bold; color: #005a8d; margin-bottom: 10px;">🎵 Gridmind Jingle
+                Musik
+                anhören</p>
+            <audio controls style="width: 100%;">
+                <source src="track_gridmind.mp4" type="audio/mpeg">
+
+            </audio>
+        </div>
+    </div>
+
+    <p>
+        <strong>Falls Sie Fragen haben:</strong>
+        <a href="https://gemini.google.com">an Google Gemini</a> oder:
+        <a href="kontakt2.html">Schreiben Sie gerne uns</a>
+    </p>
+
+    <details class="contact-details">
+
+        <summary class="btn-contact">
+
+            👤 GRÜNDER KONTAKT ANZEIGEN
+
+        </summary>
+
+        <div class="contact-card-container">
+            <div id="contact-card" class="contact-card">
+
+                <h3>Unternehmensinformationen</h3>
+
+                <p><strong>Kontaktaufnehmer:</strong> D, L</p>
+
+                <p><strong>Adresse:</strong> Goetheplatz 6, 60311 Frankfurt</p>
+
+                <p><strong>Telefon:</strong> +49 147 8924566</p>
+
+                <p><strong>E-Mail:</strong> <a href="kontakt2.html" style="color: #005a8d;">duong@gridmind.de</a></p>
+
+            </div>
+
+        </div>
+
+    </details>
+
+
+
+
+
+    <footer>
+        <a style="color: #666; text-decoration: none;"
+            href="https://www.google.com/maps/dir//Goethepl.+6,+60311+Frankfurt+am+Main/@50.9616747,6.9629373,14z/data=!3m1!4b1!4m9!4m8!1m0!1m5!1m1!1s0x47bd0eae9448ce73:0xa120b414a435015f!2m2!1d8.6769877!2d50.1130312!3e3?entry=ttu&g_ep=EgoyMDI2MDQyNi4wIKXMDSoASAFQAw%3D%3D">
+            © 2026 Gridmind Technologies
+        </a>
+        | <a href="kontakt2.html" style="text-decoration: none; color: inherit;">| Kontakt aufnehmen</a>
+    </footer>
+
+    <script>
+        document.getElementById('loader-action-btn').addEventListener('click', function () {
+            window.location.href = 'bewerben.html';
+        });
+    </script>
+    <script>
+        function openImage(path) {
+            document.body.innerHTML += `<img onclick="this.remove()" style="position: fixed; left: 0; right:0; top: 0;
+            bottom: 0; object-fit: contain;" src="${path}">`;
+        }
+    </script>
+    <script>
+        // Verhindert, dass der Browser beim Neuladen zum Anker springt
+        if (history.scrollRestoration) {
+            history.scrollRestoration = 'manual';
+        }
+
+        // Erzwingt das Scrollen nach oben beim Laden/Neuladen
+        window.scrollTo(0, 0);
+
+        // Falls die URL ein #iframe1 enthält, löschen wir es sauber aus der Adresszeile
+        if (window.location.hash) {
+            history.replaceState(null, null, window.location.pathname);
+        }
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.querySelector('input[type="search"]');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', function (e) {
+                    const term = e.target.value.toLowerCase().trim();
+
+                    // Wählt alles aus, was Text enthalten könnte
+                    const allElements = document.querySelectorAll('.fundament, .offer-container, .image-item, p, h1, h2, h3, li');
+
+                    allElements.forEach(item => {
+                        const text = item.textContent.toLowerCase();
+
+                        if (term === "") {
+                            item.style.display = "";
+                            item.classList.remove('search-focus');
+                        } else if (text.includes(term)) {
+                            item.style.display = "";
+                            item.classList.add('search-focus');
+                        } else {
+                            item.style.display = "none";
+                            item.classList.remove('search-focus');
+                        }
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
